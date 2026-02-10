@@ -1,0 +1,47 @@
+{
+  "agent_name": "Slack Notifier Agent",
+  "agent_id": "698bbb68036b365400497da6",
+  "agent_purpose": "Sends task notifications to Slack channel",
+  "description": "Sends task notification messages to the Slack test channel, formatting each task with assignee, description, and source email reference",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Slack Notifier Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "is_actual_tested": false,
+  "test_timestamp": "2026-02-10T23:15:14.637780",
+  "test_message_used": "Hello, provide a sample response",
+  "raw_test_response": "Certainly! Here\u2019s a sample response based on my role as a Slack notification specialist:\n\n---\n\n# :bell: Task Notification Summary\n\n**Total tasks to announce:** 2\n\n---\n\n**Task 1**\n- **Assignee:** @john.doe\n- **Description:** Prepare the quarterly financial report and submit to management.\n- **Priority:** High :rotating_light:\n- **Source Email:** From: Jane Smith | Subject: Q2 Financial Report Deadline\n\n---\n\n**Task 2**\n- **Assignee:** @jane.smith\n- **Description:** Review and update the team onboarding documentation.\n- **Priority:** Medium :warning:\n- **Source Email:** From: HR Team | Subject: Onboarding Docs Refresh\n\n---\n\n**Notifications sent successfully for 2 tasks.**  \n**No failures reported.**\n\nLet me know if you\u2019d like to see this in actual Slack message formatting or need another example!",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "actual_test_response": {
+    "raw_text": "I attempted to send a summary notification to the Slack test channel, but encountered an error:\n\n- No connected Slack account was found for this workspace, so I could not deliver the message.\n\nAs a result, no notifications were sent for the two tasks:\n\n1. Sarah: Review Q4 marketing budget estimates (High) from john@company.com - Q4 Budget Review\n2. Tom: Prepare technical specs for Acme Corp proposal (High) from lisa@company.com - Client Meeting Follow-up\n\nPlease check the Slack integration or connection for this service and try again. Let me know if you need the notifications re-sent once the connection issue is resolved."
+  },
+  "test_passed": false
+}

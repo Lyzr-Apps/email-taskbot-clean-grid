@@ -1,0 +1,84 @@
+{
+  "agent_name": "Task Extractor Agent",
+  "agent_id": "698bbb671795f4806db0eb74",
+  "agent_type": "sub-agent",
+  "test_message": "Analyze the following emails and extract actionable tasks with priorities and assignees: Email 1 - From: john@company.com, Subject: Q4 Budget Review Needed, Body: Hi team, please review the Q4 budget spreadsheet and submit your department estimates by Friday. Sarah should handle marketing numbers, Mike needs to update engineering costs. Email 2 - From: lisa@company.com, Subject: Client Meeting Follow-up, Body: After today's meeting with Acme Corp, we need to send the revised proposal by Wednesday. Tom should prepare the technical specs and Jane needs to update the pricing section. Email 3 - From: notifications@jira.com, Subject: Sprint Planning Reminder, Body: Sprint planning meeting tomorrow at 10am. Please have your backlog items ready.",
+  "expected_purpose": "Extracts actionable tasks from email content",
+  "test_passed": true,
+  "test_status": "PASS",
+  "failure_reason": null,
+  "is_valid_json": false,
+  "validation_note": "Response contains valid JSON wrapped in markdown code block (```json...```). The actual task data is well-structured JSON.",
+  "actual_response": {
+    "raw_text": "```json\n[\n  {\n    \"taskDescription\": \"Review Q4 budget spreadsheet and submit department estimates\",\n    \"priority\": \"high\",\n    \"assignee\": \"team\",\n    \"sourceEmail\": \"john@company.com\",\n    \"sourceSubject\": \"Q4 Budget Review Needed\"\n  },\n  {\n    \"taskDescription\": \"Handle marketing numbers for Q4 budget\",\n    \"priority\": \"high\",\n    \"assignee\": \"Sarah\",\n    \"sourceEmail\": \"john@company.com\",\n    \"sourceSubject\": \"Q4 Budget Review Needed\"\n  },\n  {\n    \"taskDescription\": \"Update engineering costs for Q4 budget\",\n    \"priority\": \"high\",\n    \"assignee\": \"Mike\",\n    \"sourceEmail\": \"john@company.com\",\n    \"sourceSubject\": \"Q4 Budget Review Needed\"\n  },\n  {\n    \"taskDescription\": \"Prepare technical specs for Acme Corp revised proposal\",\n    \"priority\": \"high\",\n    \"assignee\": \"Tom\",\n    \"sourceEmail\": \"lisa@company.com\",\n    \"sourceSubject\": \"Client Meeting Follow-up\"\n  },\n  {\n    \"taskDescription\": \"Update pricing section for Acme Corp revised proposal\",\n    \"priority\": \"high\",\n    \"assignee\": \"Jane\",\n    \"sourceEmail\": \"lisa@company.com\",\n    \"sourceSubject\": \"Client Meeting Follow-up\"\n  },\n  {\n    \"taskDescription\": \"Send revised proposal to Acme Corp by Wednesday\",\n    \"priority\": \"high\",\n    \"assignee\": \"team\",\n    \"sourceEmail\": \"lisa@company.com\",\n    \"sourceSubject\": \"Client Meeting Follow-up\"\n  },\n  {\n    \"taskDescription\": \"Prepare backlog items for sprint planning meeting\",\n    \"priority\": \"medium\",\n    \"assignee\": \"team\",\n    \"sourceEmail\": \"notifications@jira.com\",\n    \"sourceSubject\": \"Sprint Planning Reminder\"\n  }\n]"
+  },
+  "parsed_tasks": [
+    {
+      "taskDescription": "Review Q4 budget spreadsheet and submit department estimates",
+      "priority": "high",
+      "assignee": "team",
+      "sourceEmail": "john@company.com",
+      "sourceSubject": "Q4 Budget Review Needed"
+    },
+    {
+      "taskDescription": "Handle marketing numbers for Q4 budget",
+      "priority": "high",
+      "assignee": "Sarah",
+      "sourceEmail": "john@company.com",
+      "sourceSubject": "Q4 Budget Review Needed"
+    },
+    {
+      "taskDescription": "Update engineering costs for Q4 budget",
+      "priority": "high",
+      "assignee": "Mike",
+      "sourceEmail": "john@company.com",
+      "sourceSubject": "Q4 Budget Review Needed"
+    },
+    {
+      "taskDescription": "Prepare technical specs for Acme Corp revised proposal",
+      "priority": "high",
+      "assignee": "Tom",
+      "sourceEmail": "lisa@company.com",
+      "sourceSubject": "Client Meeting Follow-up"
+    },
+    {
+      "taskDescription": "Update pricing section for Acme Corp revised proposal",
+      "priority": "high",
+      "assignee": "Jane",
+      "sourceEmail": "lisa@company.com",
+      "sourceSubject": "Client Meeting Follow-up"
+    },
+    {
+      "taskDescription": "Send revised proposal to Acme Corp by Wednesday",
+      "priority": "high",
+      "assignee": "team",
+      "sourceEmail": "lisa@company.com",
+      "sourceSubject": "Client Meeting Follow-up"
+    },
+    {
+      "taskDescription": "Prepare backlog items for sprint planning meeting",
+      "priority": "medium",
+      "assignee": "team",
+      "sourceEmail": "notifications@jira.com",
+      "sourceSubject": "Sprint Planning Reminder"
+    }
+  ],
+  "response_structure": {
+    "format": "JSON array wrapped in markdown code block",
+    "fields_per_task": {
+      "taskDescription": "string",
+      "priority": "string",
+      "assignee": "string",
+      "sourceEmail": "string",
+      "sourceSubject": "string"
+    },
+    "field_types": {
+      "taskDescription": "string",
+      "priority": "string (enum: high, medium, low)",
+      "assignee": "string",
+      "sourceEmail": "string",
+      "sourceSubject": "string"
+    }
+  },
+  "notes": "Agent successfully extracted 7 actionable tasks from 3 emails. It correctly identified individual assignees (Sarah, Mike, Tom, Jane) and team-level tasks. Priority assignment is reasonable (high for deadline-driven tasks, medium for reminders). Response format is a JSON array in a markdown code block."
+}

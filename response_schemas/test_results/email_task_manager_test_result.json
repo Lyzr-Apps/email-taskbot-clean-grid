@@ -1,0 +1,15 @@
+{
+  "agent_name": "Email Task Manager",
+  "agent_id": "698bbb77b1df35821e273b78",
+  "test_message": "Analyze my last 10 emails and extract any actionable tasks from them",
+  "expected_purpose": "Coordinates email reading and task extraction workflow",
+  "timestamp": "2026-02-10T23:14:58.950632",
+  "is_valid_json": false,
+  "validation_errors": [
+    "Response is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ],
+  "actual_response": {
+    "raw_text": "There is currently no connected Gmail account available to fetch your emails. Please ensure your Gmail account is connected and authorized before I can analyze your last 10 emails and extract actionable tasks.\n\nIf you need help connecting your Gmail account, let me know\u2014I'm here to assist! Once your account is connected, I\u2019ll be able to proceed with the email analysis and task extraction workflow."
+  },
+  "raw_response": "There is currently no connected Gmail account available to fetch your emails. Please ensure your Gmail account is connected and authorized before I can analyze your last 10 emails and extract actionable tasks.\n\nIf you need help connecting your Gmail account, let me know\u2014I'm here to assist! Once your account is connected, I\u2019ll be able to proceed with the email analysis and task extraction workflow."
+}

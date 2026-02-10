@@ -1,0 +1,47 @@
+{
+  "agent_name": "Task Extractor Agent",
+  "agent_id": "698bbb671795f4806db0eb74",
+  "agent_purpose": "Extracts actionable tasks from email content",
+  "description": "Analyzes email content to identify actionable items, determines task descriptions, priorities, and assigns to appropriate team members based on context",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Task Extractor Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "is_actual_tested": false,
+  "test_timestamp": "2026-02-10T23:15:08.948370",
+  "test_message_used": "Hello, provide a sample response",
+  "raw_test_response": "Based on the email analysis, here is a sample response showing extracted tasks in JSON format:\n\n```json\n[\n  {\n    \"taskDescription\": \"Review and approve Q4 budget proposal by Friday\",\n    \"priority\": \"high\",\n    \"assignee\": \"John Smith\",\n    \"sourceEmail\": \"finance@company.com\",\n    \"sourceSubject\": \"Urgent: Q4 Budget Review Needed\"\n  },\n  {\n    \"taskDescription\": \"Schedule team meeting to discuss project timeline\",\n    \"priority\": \"medium\",\n    \"assignee\": \"Sarah Johnson\",\n    \"sourceEmail\": \"manager@company.com\",\n    \"sourceSubject\": \"Project Update - Action Required\"\n  },\n  {\n    \"taskDescription\": \"Update client presentation slides with latest data\",\n    \"priority\": \"high\",\n    \"assignee\": \"Mike Chen\",\n    \"sourceEmail\": \"director@company.com\",\n    \"sourceSubject\": \"Client Meeting Prep - Due Tomorrow\"\n  },\n  {\n    \"taskDescription\": \"Review documentation for typos and formatting issues\",\n    \"priority\": \"low\",\n    \"assignee\": \"Emily Davis\",\n    \"sourceEmail\": \"team-lead@company.com\",\n    \"sourceSubject\": \"Documentation Review Request\"\n  }\n]\n```\n\nThis sample demonstrates how I would extract actionable tasks from emails, including:\n- Clear task descriptions\n- Priority levels (high/medium/low)\n- Suggested assignees\n- Source email and subject references\n\nTo provide actual task extraction, please share the email content you'd like me to analyze.",
+  "test_error": "Response not valid JSON: Extra data: line 7 column 4 (char 230)",
+  "actual_test_response": {
+    "raw_text": "```json\n[\n  {\n    \"taskDescription\": \"Review Q4 budget spreadsheet and submit department estimates\",\n    \"priority\": \"high\",\n    \"assignee\": \"team\",\n    \"sourceEmail\": \"john@company.com\",\n    \"sourceSubject\": \"Q4 Budget Review Needed\"\n  },\n  {\n    \"taskDescription\": \"Handle marketing numbers for Q4 budget\",\n    \"priority\": \"high\",\n    \"assignee\": \"Sarah\",\n    \"sourceEmail\": \"john@company.com\",\n    \"sourceSubject\": \"Q4 Budget Review Needed\"\n  },\n  {\n    \"taskDescription\": \"Update engineering costs for Q4 budget\",\n    \"priority\": \"high\",\n    \"assignee\": \"Mike\",\n    \"sourceEmail\": \"john@company.com\",\n    \"sourceSubject\": \"Q4 Budget Review Needed\"\n  },\n  {\n    \"taskDescription\": \"Prepare technical specs for Acme Corp revised proposal\",\n    \"priority\": \"high\",\n    \"assignee\": \"Tom\",\n    \"sourceEmail\": \"lisa@company.com\",\n    \"sourceSubject\": \"Client Meeting Follow-up\"\n  },\n  {\n    \"taskDescription\": \"Update pricing section for Acme Corp revised proposal\",\n    \"priority\": \"high\",\n    \"assignee\": \"Jane\",\n    \"sourceEmail\": \"lisa@company.com\",\n    \"sourceSubject\": \"Client Meeting Follow-up\"\n  },\n  {\n    \"taskDescription\": \"Send revised proposal to Acme Corp by Wednesday\",\n    \"priority\": \"high\",\n    \"assignee\": \"team\",\n    \"sourceEmail\": \"lisa@company.com\",\n    \"sourceSubject\": \"Client Meeting Follow-up\"\n  },\n  {\n    \"taskDescription\": \"Prepare backlog items for sprint planning meeting\",\n    \"priority\": \"medium\",\n    \"assignee\": \"team\",\n    \"sourceEmail\": \"notifications@jira.com\",\n    \"sourceSubject\": \"Sprint Planning Reminder\"\n  }\n]\n```"
+  },
+  "test_passed": false
+}

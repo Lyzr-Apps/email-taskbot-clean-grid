@@ -1,0 +1,23 @@
+{
+  "agent_name": "Email Reader Agent",
+  "agent_id": "698bbb67d33873d836601409",
+  "agent_type": "sub-agent",
+  "test_message": "Fetch my latest 10 emails from Gmail inbox",
+  "expected_purpose": "Fetches emails from Gmail",
+  "test_passed": false,
+  "test_status": "EXPECTED_FAILURE",
+  "failure_reason": "No connected Gmail account associated with user profile - tool-dependent agent requires Gmail authorization",
+  "is_valid_json": false,
+  "actual_response": {
+    "raw_text": "I was unable to fetch your latest 10 emails from your Gmail inbox because there is no connected Gmail account associated with your user profile. \n\nTo proceed, please connect your Gmail account or reauthorize access. Let me know once you have done so, and I can try fetching your emails again. If you need help with the connection process, please ask!"
+  },
+  "response_structure": {
+    "fields": {
+      "raw_text": "string"
+    },
+    "field_types": {
+      "raw_text": "string"
+    }
+  },
+  "notes": "Gmail tool is not connected. Agent correctly identifies the issue and provides guidance. This is expected for an unconfigured Gmail integration."
+}

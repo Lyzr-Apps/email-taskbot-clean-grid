@@ -1,0 +1,47 @@
+{
+  "agent_name": "Email Reader Agent",
+  "agent_id": "698bbb67d33873d836601409",
+  "agent_purpose": "Fetches emails from Gmail and returns structured email data",
+  "description": "Fetches the latest 10-20 emails from Gmail inbox, extracts subject, sender, body, and timestamp",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Email Reader Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "is_actual_tested": false,
+  "test_timestamp": "2026-02-10T23:15:03.161693",
+  "test_message_used": "Hello, provide a sample response",
+  "raw_test_response": "Hello! If you\u2019d like to see a sample of how I format email data, here\u2019s an example response you might receive when I fetch recent Gmail messages:\n\n```json\n[\n  {\n    \"sender\": {\n      \"name\": \"Jane Doe\",\n      \"email\": \"jane.doe@example.com\"\n    },\n    \"subject\": \"Meeting Update: New Time\",\n    \"body\": \"Hi team, the meeting has been moved to 3 PM tomorrow. Let me know if you have any conflicts.\",\n    \"timestamp\": \"2024-06-13T10:24:50Z\"\n  },\n  {\n    \"sender\": {\n      \"name\": \"Amazon\",\n      \"email\": \"no-reply@amazon.com\"\n    },\n    \"subject\": \"Your order has shipped!\",\n    \"body\": \"Good news! Your order #123-456789 has been shipped and will arrive soon.\",\n    \"timestamp\": \"2024-06-13T07:18:15Z\"\n  }\n]\n```\n\nLet me know if you\u2019d like me to fetch your actual recent emails, or if you have a specific request!",
+  "test_error": "Response not valid JSON: Extra data: line 9 column 4 (char 283)",
+  "actual_test_response": {
+    "raw_text": "I was unable to fetch your latest 10 emails from your Gmail inbox because there is no connected Gmail account associated with your user profile. \n\nTo proceed, please connect your Gmail account or reauthorize access. Let me know once you have done so, and I can try fetching your emails again. If you need help with the connection process, please ask!"
+  },
+  "test_passed": false
+}

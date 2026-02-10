@@ -1,0 +1,29 @@
+{
+  "agents": {
+    "email_task_manager": {
+      "id": "698bbb77b1df35821e273b78",
+      "name": "Email Task Manager",
+      "type": "manager"
+    },
+    "email_reader": {
+      "id": "698bbb67d33873d836601409",
+      "name": "Email Reader Agent",
+      "type": "sub-agent"
+    },
+    "task_extractor": {
+      "id": "698bbb671795f4806db0eb74",
+      "name": "Task Extractor Agent",
+      "type": "sub-agent"
+    },
+    "slack_notifier": {
+      "id": "698bbb68036b365400497da6",
+      "name": "Slack Notifier Agent",
+      "type": "independent"
+    }
+  },
+  "workflow": "manager-subagent-hybrid",
+  "has_voice": false,
+  "has_image": false,
+  "has_file_output": false,
+  "has_schedule": false
+}

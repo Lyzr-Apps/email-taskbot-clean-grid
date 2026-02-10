@@ -1,0 +1,15 @@
+{
+  "agent_name": "Email Reader Agent",
+  "agent_id": "698bbb67d33873d836601409",
+  "test_message": "Fetch my latest 10 emails from Gmail inbox",
+  "expected_purpose": "Fetches emails from Gmail",
+  "timestamp": "2026-02-10T23:15:03.161273",
+  "is_valid_json": false,
+  "validation_errors": [
+    "Response is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ],
+  "actual_response": {
+    "raw_text": "I was unable to fetch your latest 10 emails from your Gmail inbox because there is no connected Gmail account associated with your user profile. \n\nTo proceed, please connect your Gmail account or reauthorize access. Let me know once you have done so, and I can try fetching your emails again. If you need help with the connection process, please ask!"
+  },
+  "raw_response": "I was unable to fetch your latest 10 emails from your Gmail inbox because there is no connected Gmail account associated with your user profile. \n\nTo proceed, please connect your Gmail account or reauthorize access. Let me know once you have done so, and I can try fetching your emails again. If you need help with the connection process, please ask!"
+}

@@ -1,0 +1,65 @@
+{
+  "agent_name": "Email Task Manager",
+  "agent_id": "698bbb77b1df35821e273b78",
+  "agent_purpose": "Coordinates email analysis and task extraction workflow (manager agent)",
+  "description": "Coordinates email reading and task extraction workflow, aggregates extracted tasks into a reviewable list",
+  "response_schema": {
+    "total_emails_analyzed": "number",
+    "total_tasks_extracted": "number",
+    "tasks": [
+      {
+        "task_id": "number",
+        "description": "string",
+        "priority": "string",
+        "assignee": "string",
+        "source_email_subject": "string",
+        "source_email_sender": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "total_emails_analyzed": 15,
+    "total_tasks_extracted": 4,
+    "tasks": [
+      {
+        "task_id": 1,
+        "description": "Prepare and send the monthly sales report to the finance team.",
+        "priority": "High",
+        "assignee": "John Doe",
+        "source_email_subject": "Monthly Sales Figures Required",
+        "source_email_sender": "finance@example.com"
+      },
+      {
+        "task_id": 2,
+        "description": "Schedule a follow-up call with the client regarding contract renewal.",
+        "priority": "Medium",
+        "assignee": "Sarah Miller",
+        "source_email_subject": "Contract Renewal Follow-Up Needed",
+        "source_email_sender": "clientservices@example.com"
+      },
+      {
+        "task_id": 3,
+        "description": "Confirm attendance for the upcoming product launch event.",
+        "priority": "Low",
+        "assignee": "Emily Smith",
+        "source_email_subject": "Product Launch Event Invitation",
+        "source_email_sender": "events@example.com"
+      },
+      {
+        "task_id": 4,
+        "description": "Update the project timeline with new delivery dates.",
+        "priority": "Medium",
+        "assignee": "Project Management Team",
+        "source_email_subject": "Updated Project Deadlines",
+        "source_email_sender": "pm@example.com"
+      }
+    ]
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-10T23:14:58.951161",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "raw_text": "There is currently no connected Gmail account available to fetch your emails. Please ensure your Gmail account is connected and authorized before I can analyze your last 10 emails and extract actionable tasks.\n\nIf you need help connecting your Gmail account, let me know\u2014I'm here to assist! Once your account is connected, I\u2019ll be able to proceed with the email analysis and task extraction workflow."
+  },
+  "test_passed": false
+}
